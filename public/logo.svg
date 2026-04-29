@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="NKC Airport">
+  <defs>
+    <linearGradient id="ring" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#E0B255"/>
+      <stop offset="1" stop-color="#9C7020"/>
+    </linearGradient>
+    <linearGradient id="dune-a" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#E5832F"/>
+      <stop offset="1" stop-color="#A24F1A"/>
+    </linearGradient>
+    <linearGradient id="dune-b" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#C2541C"/>
+      <stop offset="1" stop-color="#7A3A18"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#0E2540"/>
+      <stop offset="1" stop-color="#1F4A23"/>
+    </linearGradient>
+    <clipPath id="disc"><circle cx="60" cy="60" r="48"/></clipPath>
+  </defs>
+
+  <!-- Outer gold ring -->
+  <circle cx="60" cy="60" r="56" fill="none" stroke="url(#ring)" stroke-width="1.4"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#C8922A" stroke-width=".5" opacity=".5"/>
+
+  <!-- Disc background -->
+  <circle cx="60" cy="60" r="48" fill="url(#sky)"/>
+
+  <g clip-path="url(#disc)">
+    <!-- Sun -->
+    <circle cx="60" cy="58" r="11" fill="#E0B255" opacity=".95"/>
+    <circle cx="60" cy="58" r="11" fill="none" stroke="#F5D98A" stroke-width=".4" opacity=".6"/>
+
+    <!-- Back dune -->
+    <path d="M0,78 C20,62 38,62 56,72 C72,80 90,80 120,68 L120,108 L0,108 Z" fill="url(#dune-b)" opacity=".9"/>
+    <!-- Front dune -->
+    <path d="M0,90 C25,76 50,76 70,86 C90,94 108,92 120,86 L120,108 L0,108 Z" fill="url(#dune-a)"/>
+
+    <!-- Bird marks -->
+    <path d="M40,50 q3,-2.5 6,0 q-3,1.2 -6,0 z" fill="#fff" opacity=".75"/>
+    <path d="M76,46 q2.4,-2 4.8,0 q-2.4,1 -4.8,0 z" fill="#fff" opacity=".55"/>
+  </g>
+
+  <!-- Inner gold rim -->
+  <circle cx="60" cy="60" r="48" fill="none" stroke="#C8922A" stroke-width="1"/>
+
+  <!-- NKC monogram tablet -->
+  <g transform="translate(60,108)">
+    <rect x="-20" y="-7" width="40" height="14" rx="2" fill="#0E2540" stroke="#C8922A" stroke-width=".5"/>
+    <text x="0" y="3.4" text-anchor="middle"
+          font-family="'Inter','Helvetica Neue',Arial,sans-serif"
+          font-weight="700" font-size="8.5" letter-spacing="3" fill="#E0B255">NKC</text>
+  </g>
+</svg>

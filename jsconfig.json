@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": { "@/*": ["./*"] },
+    "jsx": "preserve",
+    "module": "esnext",
+    "target": "es2017"
+  }
+}
