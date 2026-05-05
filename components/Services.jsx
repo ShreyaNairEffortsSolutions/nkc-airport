@@ -14,9 +14,9 @@ const icons = [
 export default function Services() {
   const { t } = useI18n();
   return (
-    <section className="services">
+    <section id="services" className="services">
       <SectionHead num={t.services.kicker} title={<>{t.services.title}<em>{t.services.titleEm}</em></>} sub={t.services.sub} />
-      <motion.div className="svc-grid" variants={stagger(0.1)} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
+      <motion.div className="svc-grid" variants={stagger(0.1)} initial="hidden" whileInView="show" viewport={{ once: false, amount: 0.2 }}>
         {t.services.cards.map((c, i) => (
           <motion.div key={i} className="svc-card" variants={fadeUp} whileHover={{ y: -10, transition: { duration: 0.3 } }}>
             <div className="svc-num">{String(i + 1).padStart(2, '0')}</div>
@@ -44,7 +44,7 @@ export function SectionHead({ num, title, sub, right }) {
           className="section-rule"
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ duration: 0.9, delay: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
         />
       </div>

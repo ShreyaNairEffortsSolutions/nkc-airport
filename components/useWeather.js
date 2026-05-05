@@ -28,19 +28,20 @@ const codeMap = {
 const dustWindow = (h) => h >= 11 && h <= 17; // local heuristic for sand-haze
 
 export default function useWeather(lang = 'en') {
-  const [w, setW] = useState({ temp: 32, label: 'Clear', loading: true });
+  const [w, setW] = useState({ temp: 32, label: 'Clear', wind: 0, loading: true });
 
   useEffect(() => {
     let alive = true;
     const fetchWeather = async () => {
       try {
         const r = await fetch(
-          'https://api.open-meteo.com/v1/forecast?latitude=18.07&longitude=-15.97&current=temperature_2m,weather_code&timezone=Africa%2FNouakchott'
+          'https://api.open-meteo.com/v1/forecast?latitude=18.07&longitude=-15.97&current=temperature_2m,weather_code,wind_speed_10m&timezone=Africa%2FNouakchott'
         );
         const j = await r.json();
         if (!alive) return;
         const code = j?.current?.weather_code ?? 0;
         const temp = Math.round(j?.current?.temperature_2m ?? 32);
+        const wind = Math.round(j?.current?.wind_speed_10m ?? 0);
         const map = codeMap[code] || codeMap[0];
         let label = map[lang] || map.en;
         // Saharan dust haze hint: clear/partly + warm midday → suggest Hazy
@@ -48,7 +49,7 @@ export default function useWeather(lang = 'en') {
         if ((code === 0 || code === 1 || code === 2) && temp >= 30 && dustWindow(hr)) {
           label = lang === 'fr' ? 'Voile de sable' : lang === 'ar' ? 'غبار صحراوي' : 'Hazy';
         }
-        setW({ temp, label, loading: false });
+        setW({ temp, label, wind, loading: false });
       } catch {
         if (alive) setW((s) => ({ ...s, loading: false }));
       }

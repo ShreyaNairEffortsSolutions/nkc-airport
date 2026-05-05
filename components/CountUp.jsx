@@ -4,11 +4,14 @@ import { animate, useInView } from 'framer-motion';
 
 export default function CountUp({ to, suffix = '', duration = 1.6, decimals = 0 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const inView = useInView(ref, { once: false, amount: 0.6 });
   const [val, setVal] = useState(0);
 
   useEffect(() => {
-    if (!inView) return;
+    if (!inView) {
+      setVal(0);
+      return;
+    }
     const controls = animate(0, to, {
       duration,
       ease: [0.2, 0.8, 0.2, 1],

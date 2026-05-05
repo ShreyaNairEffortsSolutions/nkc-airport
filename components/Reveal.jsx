@@ -19,7 +19,7 @@ export default function Reveal({ children, as: Tag = 'div', className = '', amou
       variants={fadeUp}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount }}
+      viewport={{ once: false, amount }}
       {...rest}
     >
       {children}

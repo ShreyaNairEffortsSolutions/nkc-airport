@@ -14,12 +14,12 @@ const sideImgs = [
 export default function News() {
   const { t } = useI18n();
   const f = t.news.featured;
-  const initials = (f.byline || '').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  const initials = (f.byline || '').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase() || '✈';
   return (
     <section className="news">
       <SectionHead num={t.news.kicker} title={<>{t.news.title}<em>{t.news.titleEm}</em></>} sub={t.news.sub} />
       <div className="news-grid">
-        <motion.article className="featured" initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 1, ease: [0.2, 0.8, 0.2, 1] }} whileHover={{ y: -6 }}>
+        <motion.article className="featured" initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.2 }} transition={{ duration: 1, ease: [0.2, 0.8, 0.2, 1] }} whileHover={{ y: -6 }}>
           <div className="featured-img">
             <img src="https://images.unsplash.com/photo-1556388158-158ea5ccacbd?auto=format&fit=crop&w=1800&q=80" alt="" />
             <div className="featured-img-overlay">
@@ -40,7 +40,7 @@ export default function News() {
           </div>
         </motion.article>
 
-        <motion.div className="side-news" variants={stagger(0.12)} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}>
+        <motion.div className="side-news" variants={stagger(0.12)} initial="hidden" whileInView="show" viewport={{ once: false, amount: 0.15 }}>
           {t.news.side.map((s, i) => (
             <motion.article key={i} className="side-card" variants={fadeUp} whileHover={{ x: 8 }}>
               <div className="side-thumb"><img src={sideImgs[i]} alt="" /></div>
@@ -54,7 +54,7 @@ export default function News() {
         </motion.div>
       </div>
       <div className="center">
-        <Magnetic className="btn-outline" href="#" strength={0.4}>
+        <Magnetic className="btn-outline" href="/news" strength={0.4}>
           {t.news.viewAll}{' '}
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M5 12h14M13 6l6 6-6 6" />

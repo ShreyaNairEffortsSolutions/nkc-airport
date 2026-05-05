@@ -1,5 +1,9 @@
 import './globals.css';
 import SmoothScroll from '@/components/SmoothScroll';
+import StickyNav from '@/components/StickyNav';
+import PageTransition from '@/components/PageTransition';
+import BackToTop from '@/components/BackToTop';
+import ScrollProgress from '@/components/ScrollProgress';
 import { I18nProvider } from '@/components/I18n';
 
 export const metadata = {
@@ -10,7 +14,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -22,7 +26,12 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <SmoothScroll />
-        <I18nProvider>{children}</I18nProvider>
+        <I18nProvider>
+          <ScrollProgress />
+          <StickyNav />
+          <PageTransition>{children}</PageTransition>
+          <BackToTop />
+        </I18nProvider>
       </body>
     </html>
   );

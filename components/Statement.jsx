@@ -17,25 +17,54 @@ export default function Statement() {
     { num: 2.4, suf: 'M', dec: 1, lbl: t.statement.passengers, sub: t.statement.passengersSub },
   ];
 
+  const milestones = t.statement.milestones || [
+    { y: '1955', l: 'Founded as Nouakchott Aerodrome' },
+    { y: '1996', l: 'International terminal opens' },
+    { y: '2016', l: 'Oumtounsy modernization complete' },
+    { y: '2024', l: 'Terminal expansion programme' },
+    { y: '2026', l: 'Smart-airport rollout', active: true },
+  ];
+
   return (
     <section ref={ref} className="statement">
       <div className="statement-left">
-        <motion.div className="kicker" initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
+        <motion.div className="kicker" initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false }} transition={{ duration: 0.8 }}>
           {t.statement.kicker}
         </motion.div>
-        <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.1, ease: [0.2, 0.8, 0.2, 1] }}>
+        <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false }} transition={{ duration: 1, delay: 0.1, ease: [0.2, 0.8, 0.2, 1] }}>
           {t.statement.titlePre}<em>{t.statement.titleEm}</em>{t.statement.titlePost}
         </motion.h2>
-        <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.25 }}>
+        <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false }} transition={{ duration: 0.9, delay: 0.25 }}>
           {t.statement.body}
         </motion.p>
-        <motion.div className="signature" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.4 }}>
+        <motion.div className="signature" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: false }} transition={{ duration: 1, delay: 0.4 }}>
           <div>
             {t.statement.ceo}<small>{t.statement.role}</small>
           </div>
         </motion.div>
 
-        <motion.div className="stat-blocks" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} variants={{ hidden: {}, show: { transition: { staggerChildren: 0.15, delayChildren: 0.1 } } }}>
+        <motion.ol
+          className="timeline"
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: false, amount: 0.3 }}
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } } }}
+          aria-label="Airport milestones"
+        >
+          {milestones.map((m) => (
+            <motion.li
+              key={m.y}
+              className={`timeline-item ${m.active ? 'is-active' : ''}`}
+              variants={{ hidden: { opacity: 0, x: -16 }, show: { opacity: 1, x: 0, transition: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] } } }}
+            >
+              <span className="timeline-dot" />
+              <span className="timeline-year">{m.y}</span>
+              <span className="timeline-label">{m.l}</span>
+            </motion.li>
+          ))}
+        </motion.ol>
+
+        <motion.div className="stat-blocks" initial="hidden" whileInView="show" viewport={{ once: false, amount: 0.3 }} variants={{ hidden: {}, show: { transition: { staggerChildren: 0.15, delayChildren: 0.1 } } }}>
           {blocks.map((b) => (
             <motion.div key={b.lbl} className="stat-block" variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.2, 0.8, 0.2, 1] } } }}>
               <div className="num">
@@ -63,7 +92,7 @@ export default function Statement() {
       </div>
       <div className="statement-right">
         <motion.div className="statement-img" style={{ y: imgY, scale: imgScale }} />
-        <motion.div className="statement-caption" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.6 }}>
+        <motion.div className="statement-caption" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false }} transition={{ duration: 0.8, delay: 0.6 }}>
           <span>
             {t.statement.caption1}<br />
             {t.statement.caption2}
